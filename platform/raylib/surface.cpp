@@ -3,8 +3,6 @@
 
 #include "support.h"
 
-#include <raylib.h>
-
 // Public
 
 int vgui::RaylibSurface::createNewTextureID()

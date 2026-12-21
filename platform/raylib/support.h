@@ -9,11 +9,9 @@
 #include "panel.h"
 #include "surface.h"
 
-#include <unordered_map>
+#include <vector>
+#include <raylib.h>
 
-struct Vector2;
-struct Vector3;
-struct Color;
 
 /**
  * TODO:
@@ -21,10 +19,8 @@ struct Color;
  */
 
 namespace vgui
-{
-
+{   
     class RaylibSurface;
-    struct Texture2D;
 
     class RaylibApp : public App
     {

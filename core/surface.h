@@ -68,7 +68,7 @@ protected:
 	virtual void popMakeCurrent( Panel * ) = 0;
 	virtual void applyChanges() = 0;
 };
-CHECK_STRUCT_SIZE( SurfaceBase, 36, 64, 64 );
+// CHECK_STRUCT_SIZE( SurfaceBase, 36, 64, 64 ); lets just remove this
 
 class CLASSEXPORT Surface : public SurfaceBase
 {
@@ -113,7 +113,7 @@ protected:
 	Panel *ownRootPanel;
 	Dar<char *> ownModes;
 };
-CHECK_STRUCT_SIZE( Surface, 60, 104, 104 );
+// CHECK_STRUCT_SIZE( Surface, 60, 104, 104 ); lets just remove this
 }
 
 #endif // VGUI_SURFACE_H

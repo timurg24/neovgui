@@ -7,3 +7,6 @@
 ## Major
 
 - Switched to XMake instead of CMake, sorry, I like it better
+- Replaced font system with FreeType
+  - No more platform font implementations
+  
