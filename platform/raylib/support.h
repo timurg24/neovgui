@@ -9,10 +9,22 @@
 #include "panel.h"
 #include "surface.h"
 
+#include <unordered_map>
+
+struct Vector2;
+struct Vector3;
+struct Color;
+
+/**
+ * TODO:
+ * Add a Scissor class to not draw out of bounds objects
+ */
+
 namespace vgui
 {
 
     class RaylibSurface;
+    struct Texture2D;
 
     class RaylibApp : public App
     {
@@ -27,15 +39,56 @@ namespace vgui
         RaylibSurface(Panel* embeddedPanel);
         ~RaylibSurface();
 
+        // These virtual functions must be defined if you wish
+        // to make this library for a standalone GUI application
+        // I plan to implement them later to support this use case
+
         virtual void setTitle(const char*) override {}
         virtual bool setFullscreenMode( int, int, int ) { return false; }
         virtual void setWindowedMode() override {}
-        virtual void setAsTopMost( bool ) override {}
-        virtual void createPopup( Panel * ) override {}
+        virtual void setAsTopMost(bool) override {}
+        virtual void createPopup(Panel *) override {}
         virtual bool hasFocus() override { return true; }
-        virtual bool isWithin( int, int ) override { return true; }
+        virtual bool isWithin(int, int) override { return true; }
         virtual int createNewTextureID() override;
-        virtual void GetMousePos( int &x, int &y ) override;
+        virtual void GetMousePos(int &x, int &y) override;
+    protected:
+
+        // This API is not optimal
+        // This is what I get for trying to use a
+        // 30 year old C++ library
+
+        virtual void drawSetColor(int r, int g, int b, int a) override;
+        virtual void drawFilledRect(int x0, int y0, int x1, int y1) override;
+        virtual void drawOutlinedRect(int x0, int y0, int x1, int y1) override;
+        virtual void drawSetTextFont(Font *font) override;
+        virtual void drawSetTextColor(int r, int g, int b, int a) override;
+        virtual void drawSetTextPos(int x, int y) override;
+        virtual void drawPrintText(const char* text, int textLen) override;
+        virtual void drawSetTextureRGBA(int id, const char *rgba, int wide, int tall) override;
+        virtual void drawSetTexture(int id ) override;
+        virtual void drawTexturedRect(int x0, int y0, int x1, int y1) override;
+        virtual void invalidate(Panel*) override;
+        virtual void enableMouseCapture(bool) override;
+        virtual void setCursor(Cursor *newCursor) override;
+        virtual void swapBuffers() override {}
+        virtual void pushMakeCurrent(Panel* panel, bool useInsets) override;
+        virtual void popMakeCurrent(Panel* panel) override;
+        virtual void applyChanges() override {}
+
+    private:
+        ::Color drawColor;
+        ::Color textColor;
+        ::Vector2 textPos;
+        ::Vector2 translate; // local offset
+        Font* currentFont;
+
+        // Structure changes:
+        // Textures displayed in vgui are now owned by the surface
+
+        std::vector<::Texture2D> textures = {{}};
+        int nextID = -1;
+        int currentID = -1;
     };
 
 } // namespace vgui

@@ -24,6 +24,7 @@ FreeVGUI is licensed under 3-clause BSD. Every source file carries an SPDX
 identifier, see `LICENSE` for the full text.
 
 Copyright (c) 2019-2026 Alibek Omarov.
+
 Copyright (c) 2026 Timur Gabdrakhmanov.
 
 Nagist's `lib-src/vgui/` work, licensed under 3-clause BSD, was one of the

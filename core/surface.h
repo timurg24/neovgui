@@ -45,6 +45,7 @@ protected:
 	Dar<char *> modes;
 	ImagePanel *softwareCursor;
 	Cursor *cursor;
+	float scale = 1.0f; // scaling for high res screens
 
 	~SurfaceBase();
 
