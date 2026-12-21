@@ -1,12 +1,19 @@
-## nextvgui
+# neovgui
 
-This is a standalone version of Alibek Omarov's freevgui library (nextvgui). I plan to expand it with more features to make it fit my needs.
+This is a platform-independent version of Alibek Omarov's freevgui library (neovgui). I plan to expand it with more features to make it fit my needs.
 
-### Building
+This is a C++20 library with an upcoming Raylib platform.
 
-Include this as a normal CMake or XMake dependency.
+## Notes
 
-### Licensing
+- The new code will follow my style
+
+## Building
+
+Include this as a normal XMake dependency.
+
+
+## Licensing
 
 FreeVGUI is licensed under 3-clause BSD. Every source file carries an SPDX
 identifier, see `LICENSE` for the full text.
