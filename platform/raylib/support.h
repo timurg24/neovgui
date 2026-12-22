@@ -12,13 +12,19 @@
 #include "surface.h"
 
 #include <vector>
+#include <unordered_map>
+#include <memory>
+
 #include <raylib.h>
 
 
 /**
  * TODO:
- * Add a Scissor class to not draw out of bounds objects
+ *  - Add a Scissor class to not draw out of bounds objects
+ *  - Replace C-style pointers with RAII STL
  */
+
+#define VGUI_MAX_PAINT_STACK 16
 
 namespace vgui
 {   
@@ -66,8 +72,8 @@ namespace vgui
         virtual void drawSetTextureRGBA(int id, const char *rgba, int wide, int tall) override;
         virtual void drawSetTexture(int id ) override;
         virtual void drawTexturedRect(int x0, int y0, int x1, int y1) override;
-        virtual void invalidate(Panel*) override;
-        virtual void enableMouseCapture(bool) override;
+        virtual void invalidate(Panel*) override {}
+        virtual void enableMouseCapture(bool) override {}
         virtual void setCursor(Cursor *newCursor) override;
         virtual void swapBuffers() override {}
         virtual void pushMakeCurrent(Panel* panel, bool useInsets) override;
@@ -75,11 +81,10 @@ namespace vgui
         virtual void applyChanges() override {}
 
     private:
-        ::Color drawColor;
-        ::Color textColor;
-        ::Vector2 textPos;
-        ::Vector2 translate; // local offset
-        Font* currentFont;
+        ::Color drawColor = ::WHITE;
+        ::Color textColor = ::WHITE;
+        ::Vector2 textPos = { 0.0f, 0.0f };
+        ::Vector2 translate = { 0.0f, 0.0f }; // local offset
 
         // Structure changes:
         // Textures displayed in vgui are now owned by the surface
@@ -87,6 +92,20 @@ namespace vgui
         std::vector<::Texture2D> textures = {{}};
         int nextID = -1;
         int currentID = -1;
+
+        std::unordered_map<int, ::Font> fonts;
+        vgui::Font* currentFont = nullptr;
+
+        struct PaintState
+        {
+            Panel *panel; // for validation only
+            int translate[2];
+            int clip[4];
+        };
+
+        PaintState paintStack[VGUI_MAX_PAINT_STACK];
+        void makeCurrent(const PaintState* ps);
+        int paintStackPos = 0;
     };
 
 } // namespace vgui

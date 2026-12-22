@@ -83,10 +83,14 @@ void vgui::FontPlat_FreeType::getCharRGBA(int ch, int rgbaX, int rgbaY, int rgba
 
     if (bitmap.pixel_mode != FT_PIXEL_MODE_GRAY) return;
 
+    int ascender = face->size->metrics.ascender >> 6;
+    int offsetY = ascender - face->glyph->bitmap_top;
+
     for(int y = 0; y < bitmap.rows; y++) {
         for(int x = 0; x < bitmap.width; x++) {
             unsigned char coverage = bitmap.buffer[y * bitmap.pitch + x];
-            blendGlyphPixel(rgba, rgbaWide, rgbaTall, rgbaX + x, rgbaY + y, coverage);
+            blendGlyphPixel(rgba, rgbaWide, rgbaTall,
+                rgbaX + x, rgbaY + y + offsetY, coverage);
         }
     }
 }

@@ -5,8 +5,14 @@
 
 
 #include "support.h"
+#include "font.h"
 
 // Public
+
+vgui::RaylibSurface::RaylibSurface(Panel *embeddedPanel): SurfaceBase(embeddedPanel)
+{
+
+}
 
 int vgui::RaylibSurface::createNewTextureID()
 {
@@ -48,7 +54,7 @@ void vgui::RaylibSurface::drawSetColor(int r, int g, int b, int a)
 /// @param y1 Y position 1
 void vgui::RaylibSurface::drawFilledRect(int x0, int y0, int x1, int y1)
 {
-    if(drawColor.a >= 255) return;
+    if(drawColor.a == 0) return;
 
     float left = (x0 + translate.y) * scale;
     float top = (y0 + translate.y) * scale;
@@ -80,6 +86,81 @@ void vgui::RaylibSurface::drawOutlinedRect(int x0, int y0, int x1, int y1)
 	drawFilledRect( x1 - 1, y0 + 1, x1, y1 - 1 );
 }
 
+/// @brief Sets the font for text drawing
+/// @param font Font object
+void vgui::RaylibSurface::drawSetTextFont(Font *font)
+{
+    currentFont = nullptr;
+
+    if(!font) return;
+
+    int id = font->getId();
+
+    if (fonts.find(id) != fonts.end())
+        return;
+
+    currentFont = font;
+
+    ::Font rayFont{};
+    rayFont.baseSize = font->getTall();
+    rayFont.glyphCount = 256;
+    rayFont.glyphPadding = 2;
+
+    rayFont.glyphs = static_cast<::GlyphInfo*>(
+        MemAlloc(sizeof(::GlyphInfo) * rayFont.glyphCount)
+    );
+
+    if(!rayFont.glyphs) return;
+
+    for(int ch = 0; ch < 256; ch++) {
+        int a, b, c;
+        font->getCharABCwide(ch, a, b, c);
+
+        int width = b;
+        int height = font->getTall();
+        int horiAdvance = a + b + c;
+
+        std::vector<unsigned char> pixels(width * height * 4);
+        font->getCharRGBA(ch, 0, 0, width, height, pixels.data());
+
+        unsigned char* grayscale = static_cast<unsigned char*>(MemAlloc(width * height));
+        for(int i = 0; i < width * height; i++)
+            grayscale[i] = pixels[i * 4 + 3];
+
+        ::GlyphInfo glyph;
+        glyph.value = ch;
+        glyph.offsetX = a;
+        glyph.offsetY = 0;
+        glyph.advanceX = horiAdvance;
+
+        ::Image img;
+        img.data = grayscale;
+        img.width = width;
+        img.height = height;
+        img.mipmaps = 1;
+        img.format = PIXELFORMAT_UNCOMPRESSED_GRAYSCALE;
+
+        glyph.image = img;
+
+        rayFont.glyphs[ch] = glyph;
+    }
+
+    ::Image atlas = GenImageFontAtlas(
+        rayFont.glyphs,
+        &rayFont.recs,
+        rayFont.glyphCount,
+        rayFont.baseSize,
+        rayFont.glyphPadding,
+        1
+    );
+
+    rayFont.texture = LoadTextureFromImage(atlas);
+
+    UnloadImage(atlas);
+
+    fonts[id] = rayFont;
+}
+
 /// @brief Sets the text color
 /// @param r Red
 /// @param g Green
@@ -103,6 +184,29 @@ void vgui::RaylibSurface::drawSetTextPos(int x, int y)
     textPos = {(float)x,(float)y};
 }
 
+/// @brief Draws text
+/// @param text Text
+/// @param textLen Not used
+void vgui::RaylibSurface::drawPrintText(const char *text, int textLen)
+{
+    if(!text) return;
+    if(!currentFont) return;
+
+    ::Vector2 position = {
+        (textPos.x + translate.x) * scale,
+        (textPos.y + translate.y) * scale
+    };
+
+    DrawTextEx(
+        fonts[currentFont->getId()],
+        text,
+        position,
+        currentFont->getTall() * scale,
+        0.0f,
+        textColor
+    );
+}
+
 /// @brief Uploads texture data to the GPU
 /// @param id Texture ID
 /// @param rgba Data
@@ -110,7 +214,7 @@ void vgui::RaylibSurface::drawSetTextPos(int x, int y)
 /// @param tall Height
 void vgui::RaylibSurface::drawSetTextureRGBA(int id, const char *rgba, int wide, int tall)
 {
-    if (id <= 0 || static_cast<size_t>(id) >= textures.size())
+    if (id < 0 || static_cast<size_t>(id) >= textures.size())
         return;
 
     if (!rgba || wide <= 0 || tall <= 0)
@@ -153,8 +257,8 @@ void vgui::RaylibSurface::drawSetTexture(int id)
 void vgui::RaylibSurface::drawTexturedRect(int x0, int y0, int x1, int y1)
 {
     if(currentID == -1) return;
-    float left = (x0 + translate.y) * scale;
-    float top = (y0 + translate.y) * scale;
+    float left = (x0 + translate.x) * scale;
+    float top = (y0 + translate.x) * scale;
     float right = (x1 + translate.y) * scale;
     float bottom = (y1 + translate.y) * scale;
 
@@ -162,7 +266,7 @@ void vgui::RaylibSurface::drawTexturedRect(int x0, int y0, int x1, int y1)
 
     DrawTexturePro(
         tex,
-        {(float)tex.width, (float)tex.height},
+        {0.0f, 0.0f, (float)tex.width, (float)tex.height},
         {
             left, 
             top,
@@ -206,4 +310,84 @@ void vgui::RaylibSurface::setCursor(Cursor *newCursor)
         case(Cursor::DefaultCursor::DC_LAST): SetMouseCursor(MOUSE_CURSOR_DEFAULT); break; // counter, inop
         default: SetMouseCursor(MOUSE_CURSOR_DEFAULT); break;
     }
+}
+
+/// @brief Set's the panels offset to the translate
+/// @param panel Panel object
+/// @param useInsets Whether to use the panel's insets
+void vgui::RaylibSurface::pushMakeCurrent(Panel *panel, bool useInsets)
+{
+    if(paintStackPos >= VGUI_MAX_PAINT_STACK) {
+        vgui_dprintf("vgui: paint state stack overflow, broken panel tree?\n");
+        return;
+    }
+
+    int inset[4] = { 0, 0, 0, 0};
+    int abs[4];    
+
+    if(useInsets)
+        panel->getInset( inset[0], inset[1], inset[2], inset[3] );
+
+    panel->getAbsExtents(abs[0], abs[1], abs[2], abs[3]);
+
+    PaintState *ps = &paintStack[paintStackPos++];
+
+    ps->panel = panel;
+
+    ps->translate[0] = abs[0] + inset[0];
+	ps->translate[1] = abs[1] + inset[1];
+
+    makeCurrent(ps);
+}
+
+/// @brief Pops the current panel (changing the offsets)
+/// @param panel Panel
+void vgui::RaylibSurface::popMakeCurrent(Panel *panel)
+{
+    if( paintStackPos <= 0 )
+	{
+		vgui_dprintf( "vgui: paint state stack underflow, broken panel tree?\n" );
+		return;
+	}
+
+	if( paintStack[paintStackPos - 1].panel != panel )
+	{
+		vgui_dprintf( "vgui: paint state stack popped out of order, broken panel tree?\n" );
+		return;
+	}
+
+	paintStackPos--;
+
+	if( paintStackPos > 0 )
+	{
+		makeCurrent( &paintStack[paintStackPos - 1] );
+	}
+	else
+	{
+		// nothing draws outside a push/pop pair, but don't leave the last panel's state behind
+		int abs[4];
+
+		getPanel()->getAbsExtents( abs[0], abs[1], abs[2], abs[3] );
+
+		translate.x = translate.y = 0;
+	}
+}
+
+void vgui::RaylibSurface::makeCurrent(const PaintState *ps)
+{
+    translate.x = ps->translate[0];
+    translate.y = ps->translate[1];
+}
+
+vgui::RaylibSurface::~RaylibSurface()
+{
+    for(auto& texture : textures) {
+        if(texture.id != 0) UnloadTexture(texture);
+    }
+    textures.clear();
+
+    for(auto& font : fonts) UnloadFont(font.second);
+    fonts.clear();
+
+    currentFont = nullptr;
 }

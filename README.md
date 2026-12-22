@@ -1,8 +1,6 @@
 # neovgui
 
-This is a engine-independent version of FWGS's freevgui library (neovgui). I plan to expand it with more features to make it fit my needs.
-
-This is a C++20 library with an upcoming Raylib platform.
+This is an engine-independent version of FWGS's freevgui library (neovgui). I plan to expand it with more features to make it fit my needs.
 
 Please read `CHANGES.md` to see the changes, including breaking ones.
 
@@ -22,7 +20,7 @@ Include this as a normal XMake dependency.
 
 ## Licensing
 
-FreeVGUI is licensed under 3-clause BSD. Every source file carries an SPDX
+NeoVGUI is licensed under 3-clause BSD. Every source file carries an SPDX
 identifier, see `LICENSE` for the full text.
 
 Copyright (c) 2019-2026 Alibek Omarov.
