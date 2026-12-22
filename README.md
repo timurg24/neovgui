@@ -18,6 +18,10 @@ This project is not meant to work with Xash FWGS.
 
 Include this as a normal XMake dependency.
 
+## Screenshots
+
+![NeoVGUI running on Raylib](screenshots/image.png)
+
 ## Licensing
 
 NeoVGUI is licensed under 3-clause BSD. Every source file carries an SPDX
