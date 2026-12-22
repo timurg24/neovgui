@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
+// Copyright (C) 2017-2026 Alibek Omarov
 // Copyright (C) 2026 Timur Gabdrakhmanov
+// The original copyright holder was not involved in this port.
 
 #pragma once
 

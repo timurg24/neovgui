@@ -12,7 +12,9 @@ The goal with this project is to keep the original API of vgui while adding mode
 
 - Raylib backend
 - Proper scaling (added in `SurfaceBase`)
-- Better fonts
+- Better fonts with FreeType
+
+This project is not meant to work with Xash FWGS.
 
 ## Building
 

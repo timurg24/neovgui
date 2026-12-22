@@ -7,6 +7,7 @@
 ## Major
 
 - Switched to XMake instead of CMake, sorry, I like it better
-- Replaced font system with FreeType
-  - No more platform font implementations
+- Added FreeType
+  - The FreeType system is derived from `BaseFontPlat`, so it fits with existing APIs
+
   

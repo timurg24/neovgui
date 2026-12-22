@@ -1,14 +1,15 @@
-set_project("freevgui")
-set_languages("cxx11")
+set_project("neovgui")
+set_languages("cxx17")
 
 add_rules("mode.debug", "mode.release")
-add_requires("raylib")
+
+add_requires("raylib", "freetype")
 
 add_rules("plugin.compile_commands.autoupdate", {
     outputdir = ".vscode"
 })
 
-target("freevgui")
+target("neovgui")
     set_kind("static")
 
     -- Core
@@ -34,11 +35,18 @@ target("freevgui")
         add_cxxflags("-fPIC")
     end
 
-    -- Raylib backend
+    -- FreeType font backend
+    if os.isdir(path.join(os.scriptdir(), "platform/freetype")) then
+        add_files("platform/freetype/*.cpp")
+        add_includedirs("platform/freetype")
+    end
+
+    -- Raylib rendering backend
     if os.isdir(path.join(os.scriptdir(), "platform/raylib")) then
         add_files("platform/raylib/*.cpp")
         add_includedirs("platform/raylib", {public = true})
     end
 
+    -- Dependencies
     add_includedirs(".", {public = true})
-    add_packages("raylib", {public = true})
+    add_packages("raylib", "freetype", {public = true})
