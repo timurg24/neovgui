@@ -103,7 +103,9 @@ void vgui::RaylibSurface::drawSetTextFont(Font *font)
 
     currentFont = font;
 
-    ::Font rayFont{};
+    int pixelHeight = font->getTall() * scale;
+
+   ::Font rayFont{};
     rayFont.baseSize = font->getTall();
     rayFont.glyphCount = 256;
     rayFont.glyphPadding = 2;

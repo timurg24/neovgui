@@ -118,13 +118,13 @@ static const char* staticKeyTrans[KEY_LAST] =
 	"\0\0KEY_F12",
 };
 
-App::App( bool externalMain )
+App::App( bool externalMain, float scale ): guiScale(scale)
 {
 	init();
 	externalMainLoop = externalMain;
 }
 
-App::App() : App( false ) { }
+App::App(float scale) : App( false, scale ) { }
 
 App *App::getInstance()
 {
@@ -312,7 +312,7 @@ void App::reset()
 	keyFocusPanel = mouseFocusPanel = mouseCapturePanel = keyFocusPanelRequested = nullptr;
 	buildModeEnabled = buildModeRequested = false;
 	Font_Reset();
-	setScheme( new Scheme( ));
+	setScheme( new Scheme(guiScale));
 }
 
 bool App::setRegistryString( const char *, const char * )
@@ -445,7 +445,7 @@ void App::init()
 	running = false;
 	keyFocusPanel = oldMouseFocusPanel = mouseFocusPanel = mouseCapturePanel = keyFocusPanelRequested = nullptr;
 	_instance = this;
-	scheme = new Scheme();
+	scheme = new Scheme(guiScale);
 	mouseArenaPanel = nullptr;
 	buildModeEnabled = buildModeRequested = false;
 	cursorOverride = nullptr;

@@ -18,12 +18,12 @@ class StubFontPlat : public BaseFontPlat
 	static constexpr int MIN_TALL = DIGIT_TALL * 2 + 1 + 2;
 
 public:
-	StubFontPlat( const char *newName, int newTall, int newWide, float, int, bool, bool, bool, bool ) :
+	StubFontPlat( const char *newName, int newTall, int newWide, float, int, bool, bool, bool, bool, float ) :
 		tall( newTall ), scale( scaleFor( newTall )), wide( widthFor( newTall, newWide ))
 	{
 	}
 
-	virtual bool equals( const char *newName, int newTall, int newWide, float, int, bool, bool, bool, bool )
+	virtual bool equals( const char *newName, int newTall, int newWide, float, int, bool, bool, bool, bool, float ) override
 	{
 		return tall == newTall && wide == widthFor( newTall, newWide );
 	}
@@ -157,39 +157,25 @@ void vgui::Font_Reset( void )
 	staticFontPlatDar.setCount( 0 );
 }
 
-Font::Font( const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol )
+Font::Font( const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale )
 {
-	init( name, nullptr, 0, tall, wide, rotation, weight, italic, underline, strikeout, symbol );
+	init( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol, scale);
 }
 
-Font::Font( const char *name, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol )
+Font::Font( const char *name, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale )
 {
-	init( name, pFileData, fileDataLen, tall, wide, rotation, weight, italic, underline, strikeout, symbol );
+	init( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol, scale );
 }
 
-void Font::init( const char *newName, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol )
+void Font::init( const char *newName, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale )
 {
 	name = vgui_strdup( newName );
 	id = -1;
 	impl = nullptr;
 
-	if( pFileData )
-	{
-		FileImageStream_Memory stream( pFileData, fileDataLen );
-		FontPlat_Bitmap *bitmap = FontPlat_Bitmap::Create( name, &stream );
-
-		if( bitmap )
-		{
-			impl = bitmap;
-			staticFontPlatDar.addElement( impl );
-			id = staticFontId++;
-		}
-	}
-	else
-	{
 		for( int i = 0; i < staticFontPlatDar.getCount(); i++ )
 		{
-			if( staticFontPlatDar[i]->equals( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol ))
+			if( staticFontPlatDar[i]->equals( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol, scale))
 			{
 				impl = staticFontPlatDar[i];
 				break;
@@ -198,15 +184,15 @@ void Font::init( const char *newName, void *pFileData, int fileDataLen, int tall
 
 		if( !impl )
 		{
-			impl = FontPlat_CreateSystem( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol );
+			impl = FontPlat_CreateSystem( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol, scale);
 
 			if( !impl )
-				impl = new StubFontPlat( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol );
+				impl = new StubFontPlat( name, tall, wide, rotation, weight, italic, underline, strikeout, symbol, scale );
 
 			staticFontPlatDar.addElement( impl );
 			id = staticFontId++;
 		}
-	}
+
 }
 
 void Font::getCharRGBA( int ch, int rgbaX, int rgbaY, int rgbaWide, int rgbaTall, unsigned char *rgba )

@@ -7,7 +7,7 @@
 
 using namespace vgui;
 
-Scheme::Scheme()
+Scheme::Scheme(float guiScale)
 {
 	setColor( SC_BLACK,      0,   0,   0,   0 );
 	setColor( SC_WHITE,      255, 255, 255, 0 );
@@ -18,14 +18,21 @@ Scheme::Scheme()
 	setColor( SC_SECONDARY2, 153, 153, 153, 0 );
 	setColor( SC_SECONDARY3, 204, 204, 204, 0 );
 	setColor( SC_USER,       0,   0,   0, 0 );
-	setFont( SF_PRIMARY1,
-				new Font( "Arial",    0, 0, 20, 0, 0, 400, false, false, false, false ));
-	setFont( SF_PRIMARY2,
-				new Font( "FixedSys", 0, 0, 18, 0, 0, 400, false, false, false, false ));
-	setFont( SF_PRIMARY3,
-				new Font( "Arial",    0, 0, 12, 0, 0, 400, false, false, false, false ));
-	setFont( SF_SECONDARY,
-				new Font( "Marlett",  0, 0, 16, 0, 0, 0,   false, false, false, false ));
+	setFont(SF_PRIMARY1,
+			new Font("Arial", 16, 0, 0, 400,
+				false, false, false, false, guiScale));
+
+		setFont(SF_PRIMARY2,
+			new Font("FixedSys", 18, 0, 0, 400,
+				false, false, false, false, guiScale));
+
+		setFont(SF_PRIMARY3,
+			new Font("Arial", 12, 0, 0, 400,
+				false, false, false, false, guiScale));
+
+		setFont(SF_SECONDARY,
+			new Font("Marlett", 16, 0, 0, 0,
+        		false, false, false, false, guiScale));
 
 	for( int i = Cursor::DC_USER; i < Cursor::DC_LAST; i++ )
 		setCursor( static_cast<SchemeCursor>( i ),

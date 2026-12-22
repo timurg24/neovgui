@@ -38,6 +38,7 @@ public:
 	virtual bool isWithin( int, int ) = 0;
 	virtual int createNewTextureID() = 0;
 	virtual void GetMousePos( int &, int & ) = 0;
+	float scale = 1.0f; // scaling for high res screens
 protected:
 	bool pendingSwap;
 	App *app;
@@ -45,7 +46,6 @@ protected:
 	Dar<char *> modes;
 	ImagePanel *softwareCursor;
 	Cursor *cursor;
-	float scale = 1.0f; // scaling for high res screens
 
 	~SurfaceBase();
 

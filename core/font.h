@@ -20,11 +20,11 @@ namespace vgui
 		BaseFontPlat *impl;
 		int id;
 	public:
-		Font( const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol );
-		Font( const char *name, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol );
+		Font( const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale);
+		Font( const char *name, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale );
 
 	private:
-		virtual void init( const char *newName, void *pFileData, int fileDataLen, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol );
+		virtual void init( const char *newName, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale );
 
 	public:
 		BaseFontPlat *getPlat();

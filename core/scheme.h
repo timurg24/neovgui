@@ -44,7 +44,7 @@ public:
 		SCU_COUNT = Cursor::DefaultCursor::DC_LAST,
 	};
 
-	Scheme();
+	Scheme(float guiScale);
 	virtual void setColor( SchemeColor sc, int r, int g, int b, int a );
 	virtual void getColor( SchemeColor sc, int &r, int &g, int &b, int &a );
 	virtual void setFont( SchemeFont sf, Font *font );

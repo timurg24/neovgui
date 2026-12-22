@@ -5,7 +5,7 @@
 
 using namespace vgui;
 
-BaseFontPlat *vgui::FontPlat_CreateSystem( const char *, int, int, float, int, bool, bool, bool, bool )
+BaseFontPlat *vgui::FontPlat_CreateSystem( const char *, int, int, float, int, bool, bool, bool, bool, float )
 {
 	// no system font backend here yet
 	return nullptr;

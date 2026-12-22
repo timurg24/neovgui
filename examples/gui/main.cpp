@@ -17,7 +17,7 @@ public:
 
 int main()
 {
-    InitWindow(800, 600, "NeoVGUI Example");
+    InitWindow(1920, 1080, "NeoVGUI Example");
     SetTargetFPS(60);
 
     {
@@ -31,6 +31,7 @@ int main()
 
         // Surface
         vgui::RaylibSurface surface(&root);
+        surface.scale = 2.0f;
 
         // Main panel
         vgui::Panel panel(100, 100, 400, 250);
@@ -60,8 +61,8 @@ int main()
             ::Vector2 mouse = GetMousePosition();
 
             app.internalCursorMoved(
-                static_cast<int>(mouse.x),
-                static_cast<int>(mouse.y),
+                static_cast<int>(mouse.x / surface.scale),
+                static_cast<int>(mouse.y / surface.scale),
                 &surface
             );
 

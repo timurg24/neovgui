@@ -1,16 +1,20 @@
 # neovgui
 
-This is an engine-independent version of FWGS's freevgui library (neovgui). I plan to expand it with more features to make it fit my needs.
+This is an engine-independent fork of FWGS's freevgui library.
 
-Please read `CHANGES.md` to see the changes, including breaking ones.
+This library is not ABI-compatible with the original VGUI library.
 
 ## Goal
 
-The goal with this project is to keep the original API of vgui while adding modern features:
+The goal of this project is to extend vgui1 with modern features.
+
+## Features
 
 - Raylib backend
-- Proper scaling (added in `SurfaceBase`)
-- Better fonts with FreeType
+- GUI scaling
+- Cross-platform handling with FreeType
+- File-based schema (upcoming)
+- Documentation (upcoming)
 
 This project is not meant to work with Xash FWGS.
 

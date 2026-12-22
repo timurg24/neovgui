@@ -18,8 +18,9 @@ class CLASSEXPORT App
 {
 	friend class SurfaceBase;
 public:
-	App( bool externalMain );
-	App();
+
+	App( bool externalMain, float scale );
+	App(float scale);
 
 	static App *getInstance();
 	virtual void start();
@@ -71,6 +72,9 @@ public:
 	virtual void internalKeyTyped( KeyCode code, SurfaceBase * );
 	virtual void internalKeyReleased( KeyCode code, SurfaceBase * );
 
+	void setGuiScale(float scale) { guiScale = scale; }
+	float getGuiScale() const { return guiScale; }
+
 private:
 	virtual void init();
 	virtual void updateMouseFocus( int x, int y, SurfaceBase *s );
@@ -104,11 +108,12 @@ protected:
 	Panel *mouseArenaPanel;
 	Cursor *cursors[Cursor::DC_LAST];
 	Cursor *cursorOverride;
+
+	float guiScale = 1.0f;
 private:
 	long int nextTickMillis;
 	long int minimumTickMillisInterval;
 };
-CHECK_STRUCT_SIZE( App, 556, 672, 664 );
 }
 
 #endif // VGUI_APP_H

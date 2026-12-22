@@ -25,14 +25,14 @@ vgui::FontPlat_FreeType::FontPlat_FreeType()
 /// @brief Creates a new font instance
 /// @return Pointer to font, or nullptr on failure
 /// @note The caller owns the returned font and must delete it
-vgui::FontPlat_FreeType *vgui::FontPlat_FreeType::Create(const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol)
+vgui::FontPlat_FreeType *vgui::FontPlat_FreeType::Create(const char *name, int tall, int wide, float rotation, int weight, bool italic, bool underline, bool strikeout, bool symbol, float scale)
 {
     auto* font = new FontPlat_FreeType();
 
     if(!font->init(
         name, tall, wide, rotation,
                     weight, italic, underline,
-                    strikeout, symbol)
+                    strikeout, symbol, scale)
     )
     {
         vgui_dprintf("vgui: FontPlat_FreeType init failed for \"%s\"\n", name);
@@ -45,7 +45,7 @@ vgui::FontPlat_FreeType *vgui::FontPlat_FreeType::Create(const char *name, int t
 
 /// @brief Checks if the requested configuration matches the current configuration
 /// @return True if it matches
-bool vgui::FontPlat_FreeType::equals(const char *newName, int newTall, int newWide, float newRotation, int newWeight, bool newItalic, bool newUnderline, bool newStrikeout, bool newSymbol)
+bool vgui::FontPlat_FreeType::equals(const char *newName, int newTall, int newWide, float newRotation, int newWeight, bool newItalic, bool newUnderline, bool newStrikeout, bool newSymbol, float newScale)
 {
     return newName != nullptr &&
            name == newName &&
@@ -56,7 +56,8 @@ bool vgui::FontPlat_FreeType::equals(const char *newName, int newTall, int newWi
            italic == newItalic &&
            underline == newUnderline &&
            strikeout == newStrikeout &&
-           symbol == newSymbol;
+           symbol == newSymbol &&
+           scale == newScale;
 }
 
 /// @brief Rasterizes a character into an RGBA buffer
@@ -118,7 +119,7 @@ void vgui::FontPlat_FreeType::getCharABCwide(int ch, int &a, int &b, int &c)
     c = advance - a - b;
 }
 
-bool vgui::FontPlat_FreeType::init(const char *newName, int newTall, int newWide, float newRotation, int newWeight, bool newItalic, bool newUnderline, bool newStrikeout, bool newSymbol)
+bool vgui::FontPlat_FreeType::init(const char *newName, int newTall, int newWide, float newRotation, int newWeight, bool newItalic, bool newUnderline, bool newStrikeout, bool newSymbol, float newScale)
 {
     if(!library)
     {
@@ -132,6 +133,7 @@ bool vgui::FontPlat_FreeType::init(const char *newName, int newTall, int newWide
     if(FT_Set_Pixel_Sizes(face, newWide, newTall) != 0)
         return false;
 
+    
     name = std::string(newName);
     tall = newTall;
     wide = newWide;
@@ -141,6 +143,11 @@ bool vgui::FontPlat_FreeType::init(const char *newName, int newTall, int newWide
     strikeout = newStrikeout;
     symbol = newSymbol;
     weight = newWeight;
+    scale = newScale;
+
+    int pixelHeight = static_cast<int>(tall * scale);
+    
+    FT_Set_Pixel_Sizes(face, 0, pixelHeight);
 
     return true;
 }
