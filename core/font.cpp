@@ -5,6 +5,8 @@
 #include "platform/common/font.h"
 #include "fileimage.h"
 
+#include <cmath>
+
 using namespace vgui;
 
 static int staticFontId = 100;
@@ -202,7 +204,17 @@ void Font::getCharRGBA( int ch, int rgbaX, int rgbaY, int rgbaWide, int rgbaTall
 
 void Font::getCharABCwide( int ch, int &a, int &b, int &c )
 {
-	impl->getCharABCwide( ch, a, b, c );
+	impl->getCharABCwide(ch, a, b, c);
+
+    float scale = impl->getRasterScale();
+
+    int left = std::lround(a / scale);
+    int right = std::lround((a + b) / scale);
+    int advance = std::lround((a + b + c) / scale);
+
+    a = left;
+    b = right - left;
+    c = advance - right;
 }
 
 void Font::getTextSize( const char *str, int &wide, int &tall )
@@ -235,6 +247,11 @@ void Font::getTextSize( const char *str, int &wide, int &tall )
 		if( xx > wide )
 			wide = xx;
 	}
+}
+
+void vgui::Font::getRasterCharABCWide(int ch, int &a, int &b, int &c)
+{
+	impl->getCharABCwide(ch, a, b, c);
 }
 
 BaseFontPlat *Font::getPlat()

@@ -37,8 +37,8 @@ public:
 	virtual bool hasFocus() = 0;
 	virtual bool isWithin( int, int ) = 0;
 	virtual int createNewTextureID() = 0;
+	float getGuiScale() const;
 	virtual void GetMousePos( int &, int & ) = 0;
-	float scale = 1.0f; // scaling for high res screens
 protected:
 	bool pendingSwap;
 	App *app;
@@ -67,6 +67,7 @@ protected:
 	virtual void pushMakeCurrent( Panel *, bool ) = 0;
 	virtual void popMakeCurrent( Panel * ) = 0;
 	virtual void applyChanges() = 0;
+
 };
 // CHECK_STRUCT_SIZE( SurfaceBase, 36, 64, 64 ); lets just remove this
 

@@ -96,6 +96,11 @@ void SurfaceBase::setEmulatedCursorPos( int x, int y )
 	softwareCursor->setPos( x, y );
 }
 
+float vgui::SurfaceBase::getGuiScale() const
+{
+    return App::getInstance()->getGuiScale();
+}
+
 // Ideally, Surface must be provided by the platform but I have no plans to revive Win32 backend
 // even from archeological point of view it makes no sense because there are no standalone tools using VGUI1
 // it's only used by one (!) game engine and we want free reimplementation of it, that's it

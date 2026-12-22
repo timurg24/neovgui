@@ -19,6 +19,7 @@ public:
 	virtual int getTall() = 0;
 	virtual int getWide() = 0;
 	virtual void drawSetTextFont( SurfacePlat* ) = 0;
+	virtual float getRasterScale() { return 1.0f; }
 };
 
 // platform-specific font implementation

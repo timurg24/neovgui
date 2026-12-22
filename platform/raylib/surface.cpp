@@ -8,6 +8,7 @@
 #include "font.h"
 
 #include <string>
+#include "surface.h"
 
 // Public
 
@@ -28,8 +29,8 @@ int vgui::RaylibSurface::createNewTextureID()
 void vgui::RaylibSurface::GetMousePos(int &x, int &y)
 {
     Vector2 pos = GetMousePosition();
-    x = static_cast<int>(pos.x / scale);
-    y = static_cast<int>(pos.y / scale);
+    x = static_cast<int>(pos.x / getGuiScale());
+    y = static_cast<int>(pos.y / getGuiScale());
 }
 
 // Protected
@@ -58,10 +59,10 @@ void vgui::RaylibSurface::drawFilledRect(int x0, int y0, int x1, int y1)
 {
     if(drawColor.a == 0) return;
 
-    float left = (x0 + translate.x) * scale;
-    float top = (y0 + translate.y) * scale;
-    float right = (x1 + translate.x) * scale;
-    float bottom = (y1 + translate.y) * scale;
+    float left = (x0 + translate.x) * getGuiScale();
+    float top = (y0 + translate.y) * getGuiScale();
+    float right = (x1 + translate.x) * getGuiScale();
+    float bottom = (y1 + translate.y) * getGuiScale();
 
     DrawRectangleRec({
         left, 
@@ -103,10 +104,10 @@ void vgui::RaylibSurface::drawSetTextFont(Font *font)
 
     currentFont = font;
 
-    int pixelHeight = font->getTall() * scale;
+    int pixelHeight = font->getTall() * getGuiScale();
 
    ::Font rayFont{};
-    rayFont.baseSize = font->getTall();
+    rayFont.baseSize = pixelHeight;
     rayFont.glyphCount = 256;
     rayFont.glyphPadding = 2;
 
@@ -118,10 +119,10 @@ void vgui::RaylibSurface::drawSetTextFont(Font *font)
 
     for(int ch = 0; ch < 256; ch++) {
         int a, b, c;
-        font->getCharABCwide(ch, a, b, c);
+        font->getRasterCharABCWide(ch, a, b, c);
 
         int width = b;
-        int height = font->getTall();
+        int height = pixelHeight;
         int horiAdvance = a + b + c;
 
         std::vector<unsigned char> pixels(width * height * 4);
@@ -195,8 +196,8 @@ void vgui::RaylibSurface::drawPrintText(const char *text, int textLen)
 {
     if(!text || textLen <= 0) return;
     ::Vector2 position = {
-        (textPos.x + translate.x) * scale,
-        (textPos.y + translate.y) * scale
+        (textPos.x + translate.x) * getGuiScale(),
+        (textPos.y + translate.y) * getGuiScale()
     };
 
     std::string str(text, textLen);
@@ -205,7 +206,7 @@ void vgui::RaylibSurface::drawPrintText(const char *text, int textLen)
         fonts[currentFont->getId()],
         str.c_str(),
         position,
-        currentFont->getTall() * scale,
+        currentFont->getTall() * getGuiScale(),
         0.0f,
         textColor
     );
@@ -261,10 +262,10 @@ void vgui::RaylibSurface::drawSetTexture(int id)
 void vgui::RaylibSurface::drawTexturedRect(int x0, int y0, int x1, int y1)
 {
     if(currentID == -1) return;
-    float left = (x0 + translate.x) * scale;
-    float top = (y0 + translate.y) * scale;
-    float right = (x1 + translate.x) * scale;
-    float bottom = (y1 + translate.y) * scale;
+    float left = (x0 + translate.x) * getGuiScale();
+    float top = (y0 + translate.y) * getGuiScale();
+    float right = (x1 + translate.x) * getGuiScale();
+    float bottom = (y1 + translate.y) * getGuiScale();
 
     ::Texture2D& tex = textures[currentID];
 

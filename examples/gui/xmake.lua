@@ -7,4 +7,8 @@ target("example_gui")
     add_deps("neovgui")
     add_packages("raylib")
 
+    after_build(function (target)
+        os.cp("$(scriptdir)/Tuffy.ttf", target:targetdir())
+    end)
+
 target_end()

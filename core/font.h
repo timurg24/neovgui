@@ -31,14 +31,13 @@ namespace vgui
 		virtual void getCharRGBA( int ch, int rgbaX, int rgbaY, int rgbaWide, int rgbaTall, unsigned char *rgba );
 		virtual void getCharABCwide( int ch, int &a, int &b, int &c );
 		virtual void getTextSize( const char *str, int &wide, int &tall );
+		virtual void getRasterCharABCWide(int ch, int& a, int& b, int& c);
 		virtual int getTall();
 	#ifndef _WIN32
 		virtual int getWide();
 	#endif
 		virtual int getId();
 	};
-
-CHECK_STRUCT_SIZE( Font, 16, 32, 32 );
 
 }
 

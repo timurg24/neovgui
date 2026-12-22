@@ -10,7 +10,7 @@
 class ExampleApp : public vgui::App
 {
 public:
-    ExampleApp() : App(true) {}
+    ExampleApp() : App(true, 2.0f) {}
 
     void main(int argc, char** argv) override {}
 };
@@ -31,7 +31,6 @@ int main()
 
         // Surface
         vgui::RaylibSurface surface(&root);
-        surface.scale = 2.0f;
 
         // Main panel
         vgui::Panel panel(100, 100, 400, 250);
@@ -61,8 +60,8 @@ int main()
             ::Vector2 mouse = GetMousePosition();
 
             app.internalCursorMoved(
-                static_cast<int>(mouse.x / surface.scale),
-                static_cast<int>(mouse.y / surface.scale),
+                static_cast<int>(mouse.x / surface.getGuiScale()),
+                static_cast<int>(mouse.y / surface.getGuiScale()),
                 &surface
             );
 

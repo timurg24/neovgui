@@ -28,6 +28,7 @@ namespace vgui
         virtual int getTall() override { return tall; }
         virtual int getWide() override { return wide; }
         virtual void drawSetTextFont( SurfacePlat * ) override { }
+        virtual float getRasterScale() override { return scale; }
     private:
         FontPlat_FreeType();
 
