@@ -28,8 +28,8 @@ int vgui::RaylibSurface::createNewTextureID()
 void vgui::RaylibSurface::GetMousePos(int &x, int &y)
 {
     Vector2 pos = GetMousePosition();
-    x = pos.x;
-    y = pos.y;
+    x = static_cast<int>(pos.x / scale);
+    y = static_cast<int>(pos.y / scale);
 }
 
 // Protected
@@ -260,8 +260,8 @@ void vgui::RaylibSurface::drawTexturedRect(int x0, int y0, int x1, int y1)
 {
     if(currentID == -1) return;
     float left = (x0 + translate.x) * scale;
-    float top = (y0 + translate.x) * scale;
-    float right = (x1 + translate.y) * scale;
+    float top = (y0 + translate.y) * scale;
+    float right = (x1 + translate.x) * scale;
     float bottom = (y1 + translate.y) * scale;
 
     ::Texture2D& tex = textures[currentID];
