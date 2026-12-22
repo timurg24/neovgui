@@ -50,3 +50,8 @@ target("neovgui")
     -- Dependencies
     add_includedirs(".", {public = true})
     add_packages("raylib", "freetype", {public = true})
+
+target_end()
+
+-- Examples
+includes("examples/gui")

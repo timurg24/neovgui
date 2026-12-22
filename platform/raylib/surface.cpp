@@ -7,6 +7,8 @@
 #include "support.h"
 #include "font.h"
 
+#include <string>
+
 // Public
 
 vgui::RaylibSurface::RaylibSurface(Panel *embeddedPanel): SurfaceBase(embeddedPanel)
@@ -90,7 +92,7 @@ void vgui::RaylibSurface::drawOutlinedRect(int x0, int y0, int x1, int y1)
 /// @param font Font object
 void vgui::RaylibSurface::drawSetTextFont(Font *font)
 {
-    currentFont = nullptr;
+    currentFont = font;
 
     if(!font) return;
 
@@ -189,17 +191,17 @@ void vgui::RaylibSurface::drawSetTextPos(int x, int y)
 /// @param textLen Not used
 void vgui::RaylibSurface::drawPrintText(const char *text, int textLen)
 {
-    if(!text) return;
-    if(!currentFont) return;
-
+    if(!text || textLen <= 0) return;
     ::Vector2 position = {
         (textPos.x + translate.x) * scale,
         (textPos.y + translate.y) * scale
     };
 
+    std::string str(text, textLen);
+
     DrawTextEx(
         fonts[currentFont->getId()],
-        text,
+        str.c_str(),
         position,
         currentFont->getTall() * scale,
         0.0f,

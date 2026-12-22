@@ -443,7 +443,7 @@ void App::init()
 {
 	externalMainLoop = false;
 	running = false;
-	keyFocusPanel = oldMouseFocusPanel = mouseCapturePanel = keyFocusPanelRequested = nullptr;
+	keyFocusPanel = oldMouseFocusPanel = mouseFocusPanel = mouseCapturePanel = keyFocusPanelRequested = nullptr;
 	_instance = this;
 	scheme = new Scheme();
 	mouseArenaPanel = nullptr;
