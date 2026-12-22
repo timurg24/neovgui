@@ -58,9 +58,9 @@ void vgui::RaylibSurface::drawFilledRect(int x0, int y0, int x1, int y1)
 {
     if(drawColor.a == 0) return;
 
-    float left = (x0 + translate.y) * scale;
+    float left = (x0 + translate.x) * scale;
     float top = (y0 + translate.y) * scale;
-    float right = (x1 + translate.y) * scale;
+    float right = (x1 + translate.x) * scale;
     float bottom = (y1 + translate.y) * scale;
 
     DrawRectangleRec({
