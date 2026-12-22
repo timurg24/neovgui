@@ -4,6 +4,8 @@ This is an engine-independent fork of FWGS's freevgui library.
 
 This library is not ABI-compatible with the original VGUI library.
 
+This library is not VGUI1 for your projects, this is NeoVGUI for your projects.
+
 ## Goal
 
 The goal of this project is to extend vgui1 with modern features.
