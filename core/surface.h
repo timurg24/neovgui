@@ -39,6 +39,8 @@ public:
 	virtual int createNewTextureID() = 0;
 	float getGuiScale() const;
 	virtual void GetMousePos( int &, int & ) = 0;
+
+	virtual void handleInput() {}
 protected:
 	bool pendingSwap;
 	App *app;

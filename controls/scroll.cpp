@@ -6,6 +6,9 @@
 #include "signals.h"
 #include "scroll.h"
 
+#include <algorithm>
+#include <cmath>
+
 namespace vgui
 {
 class DefaultSliderSignal : public InputSignalAdapter
@@ -131,36 +134,58 @@ void Slider::setButtonOffset(int off)
 
 void Slider::recomputeNobPosFromValue()
 {
-	int w, h;
-	getPaintSize( w, h );
+    int w, h;
+    getPaintSize(w, h);
 
-	float span = range[1] - range[0];
-	float offset = value - range[0];
-	float window = span;
+    int size = vertical ? h : w;
 
-	if( rangeWindow < 0.0f && rangeWindowEnabled )
-	{
-		repaint();
-		return;
-	}
+    if (size <= 0)
+    {
+        knobPos[0] = knobPos[1] = 0;
+        return;
+    }
 
-	if( rangeWindow >= 0.0f && rangeWindowEnabled )
-		window = rangeWindow;
+    int span = range[1] - range[0];
 
-	if( window > 0.0f )
-	{
-		float size = vertical ? h : w;
-		float nobSize = size / window * size;
+    // Regular sliders use a fixed-size knob.
+    int knobSize = std::clamp(vertical ? w : h, 1, size);
 
-		knobPos[0] = ( size - nobSize ) * ( offset / span );
-		knobPos[1] = knobPos[0] + nobSize;
+    if (span <= 0)
+    {
+        knobSize = size;
+    }
+    else if (rangeWindowEnabled)
+    {
+        // Scrollbars use a proportional knob.
+        if (rangeWindow > 0)
+        {
+            float ratio = std::clamp(
+                static_cast<float>(size + buttonOffset) / rangeWindow,
+                0.0f, 1.0f
+            );
 
-		if( knobPos[1] > size )
-		{
-			knobPos[0] = size - nobSize;
-			knobPos[1] = size;
-		}
-	}
+            knobSize = std::clamp(
+                static_cast<int>(std::lround(size * ratio)),
+                knobSize,
+                size
+            );
+        }
+        else
+        {
+            knobSize = size;
+        }
+    }
+
+    float fraction = span > 0
+        ? static_cast<float>(value - range[0]) / span
+        : 0.0f;
+
+    fraction = std::clamp(fraction, 0.0f, 1.0f);
+
+    knobPos[0] = std::lround((size - knobSize) * fraction);
+    knobPos[1] = knobPos[0] + knobSize;
+
+    repaint();
 }
 
 void Slider::recomputeValueFromNobPos()

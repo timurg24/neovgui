@@ -33,6 +33,13 @@ void vgui::RaylibSurface::GetMousePos(int &x, int &y)
     y = static_cast<int>(pos.y / getGuiScale());
 }
 
+/// @brief Handles input
+void vgui::RaylibSurface::handleInput()
+{
+    handleMouse();
+    handleKeyboard();
+}
+
 // Protected
 
 /// @brief Sets the draw color
@@ -383,6 +390,7 @@ void vgui::RaylibSurface::makeCurrent(const PaintState *ps)
     translate.x = ps->translate[0];
     translate.y = ps->translate[1];
 }
+
 
 vgui::RaylibSurface::~RaylibSurface()
 {

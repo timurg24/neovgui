@@ -56,6 +56,8 @@ namespace vgui
         virtual bool isWithin(int, int) override { return true; }
         virtual int createNewTextureID() override;
         virtual void GetMousePos(int &x, int &y) override;
+
+        virtual void handleInput() override;
     protected:
 
         // This API is not optimal
@@ -106,6 +108,9 @@ namespace vgui
         PaintState paintStack[VGUI_MAX_PAINT_STACK];
         void makeCurrent(const PaintState* ps);
         int paintStackPos = 0;
+
+        void handleMouse();
+        void handleKeyboard();
     };
 
 } // namespace vgui

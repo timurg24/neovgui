@@ -1,0 +1,16 @@
+# Colors
+sc_black:       0, 0, 0, 0
+sc_white:       255, 255, 255, 0
+sc_primary1:    102, 102, 153, 0
+sc_primary2:    153, 153, 204, 0
+sc_primary3:    204, 204, 255, 0
+sc_secondary1:  102, 102, 102, 0
+sc_secondary2:  153, 153, 153, 0
+sc_secondary3:  204, 204, 204, 0
+sc_user:        0, 0, 0, 0
+
+# Fonts
+sf_primary1:    "Tuffy.ttf"
+
+# Button styles
+btn_radius:

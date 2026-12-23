@@ -75,6 +75,8 @@ public:
 	void setGuiScale(float scale) { guiScale = scale; }
 	float getGuiScale() const { return guiScale; }
 
+	virtual void handleInput(SurfaceBase& surface);
+
 private:
 	virtual void init();
 	virtual void updateMouseFocus( int x, int y, SurfaceBase *s );

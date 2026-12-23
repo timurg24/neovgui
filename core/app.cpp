@@ -439,6 +439,11 @@ void App::internalKeyReleased( KeyCode code, SurfaceBase * )
 	}
 }
 
+void vgui::App::handleInput(SurfaceBase &surface)
+{
+	surface.handleInput();
+}
+
 void App::init()
 {
 	externalMainLoop = false;

@@ -7,6 +7,8 @@
 #include "vgui.h"
 #include "input.h"
 
+#include <string>
+
 namespace vgui
 {
 class Font;
@@ -45,6 +47,8 @@ public:
 	};
 
 	Scheme(float guiScale);
+	Scheme(float guiScale, std::string schemaFile);
+
 	virtual void setColor( SchemeColor sc, int r, int g, int b, int a );
 	virtual void getColor( SchemeColor sc, int &r, int &g, int &b, int &a );
 	virtual void setFont( SchemeFont sf, Font *font );
